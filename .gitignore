@@ -1,0 +1,47 @@
+# Codebase Onboarding Crew — Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Data (cloned repos, indexes, jobs) — excluded from VCS
+data/
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+.turbo/
+
+# Env files (may contain secrets)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Build
+dist/
+build/
+*.egg-info/
