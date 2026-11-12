@@ -1,0 +1,54 @@
+# Core framework
+fastapi>=0.111
+uvicorn[standard]>=0.29
+
+# CrewAI + LLM
+crewai>=0.100
+litellm>=1.40
+
+# Git
+gitpython
+PyGithub
+
+# Pydantic
+pydantic>=2
+pydantic-settings>=2
+
+# Env
+python-dotenv
+
+# Search / index & Vectorstores
+rank-bm25
+numpy
+# Remove sentence-transformers below and set USE_EMBEDDINGS=0 for fast BM25-only mode
+sentence-transformers
+qdrant-client>=1.9.0
+psycopg2-binary>=2.9.0
+pgvector>=0.2.5
+
+# Tree-sitter AST exact parsing
+tree-sitter>=0.21.0
+tree-sitter-python>=0.21.0
+tree-sitter-javascript>=0.21.0
+tree-sitter-typescript>=0.21.0
+
+# Document & PDF export
+reportlab>=4.1.0
+
+# Security & Auth
+slowapi                  # rate limiting
+python-jose[cryptography] # JWT tokens
+cryptography
+bleach                   # HTML sanitisation for any LLM output rendered as HTML
+passlib[bcrypt]
+
+# Structured logging
+structlog
+
+# HTTP client
+httpx
+
+# Testing
+pytest
+pytest-asyncio
+httpx           # AsyncClient for integration tests
