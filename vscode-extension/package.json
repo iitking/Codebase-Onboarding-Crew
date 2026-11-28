@@ -1,0 +1,80 @@
+{
+  "name": "codebase-onboarding-crew",
+  "displayName": "Codebase Onboarding Crew",
+  "description": "AI-powered 7-day interactive onboarding guide, architecture map, and daily quizzes inside VS Code.",
+  "version": "1.0.0",
+  "publisher": "onboarding-crew",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "onboardingCrew.analyzeCurrentRepo",
+        "title": "Onboarding Crew: Analyze Current Repository",
+        "category": "Onboarding"
+      },
+      {
+        "command": "onboardingCrew.openGuide",
+        "title": "Onboarding Crew: Open 7-Day Guide",
+        "category": "Onboarding"
+      },
+      {
+        "command": "onboardingCrew.startQuiz",
+        "title": "Onboarding Crew: Daily Architecture Quiz",
+        "category": "Onboarding"
+      },
+      {
+        "command": "onboardingCrew.refresh",
+        "title": "Onboarding Crew: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "onboarding-crew-sidebar",
+          "title": "Onboarding Crew",
+          "icon": "$(mortar-board)"
+        }
+      ]
+    },
+    "views": {
+      "onboarding-crew-sidebar": [
+        {
+          "id": "onboardingCrew.outline",
+          "name": "7-Day Learning Path"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Codebase Onboarding Crew",
+      "properties": {
+        "onboardingCrew.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "URL of the Codebase Onboarding Crew FastAPI backend server."
+        },
+        "onboardingCrew.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token for private repository analysis."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
