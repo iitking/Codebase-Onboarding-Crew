@@ -261,23 +261,30 @@ npm run dev
 
 ---
 
+## 🛠️ Tech Stack
+
+| Category | Technologies | Description |
+|---|---|---|
+| **Multi-Agent AI** | **CrewAI**, **LiteLLM**, OpenAI GPT-4o / Claude / Ollama | 4 autonomous collaborative agents (Cartographer, Historian, Tutor, Quizzer) with context hand-offs |
+| **AST Parsing & Code Analysis** | **Tree-sitter**, Python `ast` | Exact structural AST symbol parsing across 10+ languages (Python, TS, JS, Go, Rust, Java, C/C++, Ruby) |
+| **RAG & Hybrid Search** | **BM25**, **Sentence-Transformers** (`all-MiniLM-L6-v2`), **RRF** | Reciprocal Rank Fusion fusing keyword frequency with dense semantic cosine similarity |
+| **Vector Databases** | **Qdrant**, **PostgreSQL + pgvector**, In-Memory / Local NumPy | Pluggable vector store backends selectable via single environment variable |
+| **Backend & API** | **FastAPI**, **Uvicorn**, **Pydantic v2**, **Pydantic-Settings** | High-performance async REST API with live Server-Sent Events (SSE) streaming |
+| **Tool Protocol (MCP)** | **Model Context Protocol (MCP)** | JSON-RPC 2.0 stdio server & HTTP `/mcp` endpoints for Cursor, Claude Desktop, Antigravity |
+| **Security & Hardening** | **SlowAPI**, **Bleach**, **PBKDF2-HMAC-SHA256**, **JWT** | Helmet-style CSP/HSTS middleware, strict CORS, SSRF guards, path sandboxing, token masking |
+| **Frontend & UI** | **Next.js 14** (App Router), **React 18**, **Tailwind CSS**, **Mermaid.js** | Interactive full-stack web portal with user progress, quiz grading, and dark/light mode |
+| **Extensions & Integrations** | **VS Code Extension API**, **GitHub REST API**, **GitPython** | In-editor 7-day onboarding sidebar, click-to-open files, automated remote repository detection |
+| **Document Export** | **ReportLab**, **Marked.js**, **DOMPurify** | Print-ready PDF compiler and sanitized markdown report downloads |
+| **DevOps & Containers** | **Docker** (Multi-stage), **Pytest**, **Structlog** | Production-hardened containerization with non-root security and JSON logging |
+
+---
+
 ## Known Limitations
 
 - Crews run **one at a time** (tool context is global). Scale with one worker per job or a queue.
 - Job store is JSON files; use PostgreSQL/Redis for production.
 - Very large repos: history is limited by `HISTORY_LIMIT`, code by `MAX_CHUNKS`.
-- Private repos are not supported yet (needs OAuth).
-
-## Roadmap
-
-- [x] Ingestion, hybrid index, four agents, FastAPI, web UI
-- [x] Quiz scoring and adaptive re-planning
-- [x] Evals and Dockerfile
-- [x] Tree-sitter chunking for exact AST parsing in every language
-- [x] Qdrant / pgvector vector store backends
-- [x] MCP servers for GitHub and filesystem tools (stdio JSON-RPC & HTTP /mcp)
-- [x] Next.js frontend, JWT authentication, and saved progress per user
-- [x] PDF export, VS Code extension, and private repository support
+- Private repos: supported via Personal Access Token (PAT) with automatic token masking; OAuth app flow planned for cloud multi-tenant deployment.
 
 ## License
 
