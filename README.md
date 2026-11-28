@@ -1,8 +1,21 @@
 # Codebase Onboarding Crew
 
-> Point it at any GitHub repo. A crew of AI agents maps the architecture, digs through commits, PRs and issues to explain **why** things were built, writes a personalized learning path, and quizzes you. Output: an interactive **Day 1 to Day 7** onboarding guide.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-brightgreen.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![CrewAI](https://img.shields.io/badge/CrewAI-Multi--Agent%20Swarm-orange.svg)](https://crewai.com)
+[![Next.js](https://img.shields.io/badge/Next.js-14%20(App%20Router)-black.svg)](https://nextjs.org/)
+[![Tree-sitter](https://img.shields.io/badge/Tree--sitter-Exact%20AST%20Parser-19967D.svg)](https://tree-sitter.github.io/)
+[![MCP](https://img.shields.io/badge/MCP-Protocol%20Enabled-blueviolet.svg)](https://modelcontextprotocol.io/)
+[![Vector Store](https://img.shields.io/badge/Vector%20Store-Qdrant%20%7C%20PgVector%20%7C%20BM25-red.svg)](https://qdrant.tech/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
+[![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)](#evaluation)
 
-**Twist:** other tools explain *what the code does*. This one explains the **history and decisions** behind it.
+> **Autonomous multi-agent codebase onboarding for any GitHub repository.**
+> 
+> Simply point it at any repository. A specialized crew of autonomous AI agents maps system architecture, unearths historical commits, PRs, and architectural decisions, crafts a tailor-made **Day 1 → Day 7** learning roadmap, and validates your mastery with daily quizzes.
+>
+> 💡 **The Twist:** Most developer tools only explain *what* the code does. **Codebase Onboarding Crew explains *why* it was built that way**—turning years of implicit git commit history and architectural trade-offs into structured, day-one engineering intuition.
 
 ---
 
@@ -258,24 +271,6 @@ npm run dev
   - Sidebar 7-day learning tree view in the activity bar.
   - Clicking recommended files in Day 1-7 opens them directly in the VS Code editor!
   - Built-in interactive Webview for viewing architecture diagrams and taking daily quizzes.
-
----
-
-## 🛠️ Tech Stack
-
-| Category | Technologies | Description |
-|---|---|---|
-| **Multi-Agent AI** | **CrewAI**, **LiteLLM**, OpenAI GPT-4o / Claude / Ollama | 4 autonomous collaborative agents (Cartographer, Historian, Tutor, Quizzer) with context hand-offs |
-| **AST Parsing & Code Analysis** | **Tree-sitter**, Python `ast` | Exact structural AST symbol parsing across 10+ languages (Python, TS, JS, Go, Rust, Java, C/C++, Ruby) |
-| **RAG & Hybrid Search** | **BM25**, **Sentence-Transformers** (`all-MiniLM-L6-v2`), **RRF** | Reciprocal Rank Fusion fusing keyword frequency with dense semantic cosine similarity |
-| **Vector Databases** | **Qdrant**, **PostgreSQL + pgvector**, In-Memory / Local NumPy | Pluggable vector store backends selectable via single environment variable |
-| **Backend & API** | **FastAPI**, **Uvicorn**, **Pydantic v2**, **Pydantic-Settings** | High-performance async REST API with live Server-Sent Events (SSE) streaming |
-| **Tool Protocol (MCP)** | **Model Context Protocol (MCP)** | JSON-RPC 2.0 stdio server & HTTP `/mcp` endpoints for Cursor, Claude Desktop, Antigravity |
-| **Security & Hardening** | **SlowAPI**, **Bleach**, **PBKDF2-HMAC-SHA256**, **JWT** | Helmet-style CSP/HSTS middleware, strict CORS, SSRF guards, path sandboxing, token masking |
-| **Frontend & UI** | **Next.js 14** (App Router), **React 18**, **Tailwind CSS**, **Mermaid.js** | Interactive full-stack web portal with user progress, quiz grading, and dark/light mode |
-| **Extensions & Integrations** | **VS Code Extension API**, **GitHub REST API**, **GitPython** | In-editor 7-day onboarding sidebar, click-to-open files, automated remote repository detection |
-| **Document Export** | **ReportLab**, **Marked.js**, **DOMPurify** | Print-ready PDF compiler and sanitized markdown report downloads |
-| **DevOps & Containers** | **Docker** (Multi-stage), **Pytest**, **Structlog** | Production-hardened containerization with non-root security and JSON logging |
 
 ---
 
